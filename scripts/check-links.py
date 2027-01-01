@@ -170,7 +170,7 @@ def conferir_externo(url: str, timeout: float, tentativas: int):
     )
     for numero in range(1, tentativas + 1):
         for metodo in ("HEAD", "GET"):
-            pedido = urllib.request.Request(  # noqa: S310 esquema http/https validado na extração
+            pedido = urllib.request.Request(  # esquema http/https validado na extração
                 url,
                 method=metodo,
                 headers={
@@ -204,7 +204,7 @@ def conferir_externo(url: str, timeout: float, tentativas: int):
                 if erro.code in (401, 403, 405, 429) and metodo == "HEAD":
                     continue
                 break
-            except Exception as erro:  # rede, TLS, codificação: aviso honesto
+            except (OSError, ValueError) as erro:  # rede, TLS, codificação: aviso honesto
                 ultimo = f"{type(erro).__name__}: {erro} na tentativa {numero}"
                 break
         if numero < tentativas:
