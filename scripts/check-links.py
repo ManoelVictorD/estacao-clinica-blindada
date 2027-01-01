@@ -55,11 +55,11 @@ IGNORAR_DIRETORIOS = {
 }
 EXTENSOES = {".md", ".markdown", ".html", ".htm"}
 RE_MD_LINK = re.compile(r"!?\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")?\s*\)")
-RE_MD_REF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]+>|\S+)", re.M)
-RE_HTML = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
-RE_TITULO = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
-RE_ID = re.compile(r"""(?:id|name)\s*=\s*["']([^"']+)["']""", re.I)
-RE_CODIGO = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)
+RE_MD_REF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]+>|\S+)", re.MULTILINE)
+RE_HTML = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+RE_TITULO = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+RE_ID = re.compile(r"""(?:id|name)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+RE_CODIGO = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.DOTALL)
 RE_URL_SOLTA = re.compile(r"https?://[^\s)\]<>\"'`]+")
 
 
@@ -96,9 +96,9 @@ def ancoras_de(caminho: Path, cache: dict) -> set:
 
 
 RE_CSP = re.compile(
-    r"<meta[^>]+Content-Security-Policy[^>]*>", re.I | re.S
+    r"<meta[^>]+Content-Security-Policy[^>]*>", re.IGNORECASE | re.DOTALL
 )
-RE_TEXTAREA = re.compile(r"<textarea\b[^>]*>.*?</textarea>", re.I | re.S)
+RE_TEXTAREA = re.compile(r"<textarea\b[^>]*>.*?</textarea>", re.IGNORECASE | re.DOTALL)
 
 
 def extrair_links(texto: str) -> list:
