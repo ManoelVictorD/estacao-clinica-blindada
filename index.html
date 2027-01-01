@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Estação Clínica Blindada · estacao-clinica-blindada</title>
 <meta name="description" content="Desktop local que inventaria a estação do equipamento clínico, confere isolamento e roda ensaio de restauração com tempo medido e relatório.">
 <link rel="stylesheet" href="assets/style.css">
@@ -28,7 +29,7 @@
 </section>
 <section class="ficha-clinica cartao" aria-label="Resultado">
  <h2>Resultado com fundamento</h2>
- <div id="resultado" class="resultado" aria-live="polite">
+ <div id="resultado" class="resultado" aria-live="polite" aria-busy="false">
  <p>Preencha e calcule. O estado inicial já mostra um exemplo conferido.</p></div>
 </section>
 <section class="ficha-clinica cartao" aria-label="Método">

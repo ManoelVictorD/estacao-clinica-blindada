@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: lint-python
+        name: lint Python com ruff
+        entry: ruff check src tests scripts
+        language: system
+        pass_filenames: false
+      - id: contrato-frescor
+        name: contrato de conteudo e frescor da fonte
+        entry: python3 scripts/quality.py
+        language: system
+        pass_filenames: false
+      - id: links-integros
+        name: integridade de links internos e ancoras
+        entry: python3 scripts/check-links.py --offline
+        language: system
+        pass_filenames: false
